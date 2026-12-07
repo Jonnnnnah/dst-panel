@@ -104,8 +104,9 @@ done
 # 安装 DST Dedicated Server（如果不存在）
 # ============================================================
 
+dst_server_bin="${steam_dst_server}/bin64/dontstarve_dedicated_server_nullrenderer_x64"
 retry=1
-while [ ! -e "${steam_dst_server}/bin/dontstarve_dedicated_server_nullrenderer" ]; do
+while [ ! -f "$dst_server_bin" ]; do
   if [ $retry -gt 3 ]; then
     echo "Download DST server failed after three times"
     exit -2
@@ -122,9 +123,7 @@ while [ ! -e "${steam_dst_server}/bin/dontstarve_dedicated_server_nullrenderer" 
   ((retry++))
 done
 
-if [ -f "${steam_dst_server}/bin/dontstarve_dedicated_server_nullrenderer" ]; then
-  chmod +x "${steam_dst_server}/bin/dontstarve_dedicated_server_nullrenderer"
-fi
+chmod +x "$dst_server_bin"
 
 echo "SteamCMD ready at $steam_cmd_path"
 echo "DST server ready at $steam_dst_server"

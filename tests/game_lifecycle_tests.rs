@@ -322,19 +322,19 @@ async fn update_game_route_stops_levels_then_runs_steamcmd_update_argv() {
         calls[2].current_dir(),
         Some(dir.path().join("steamcmd").as_path())
     );
-    assert!(
-        calls[2]
-            .args()
-            .windows(2)
-            .any(|args| args == ["+login", "anonymous"])
+    assert_eq!(
+        calls[2].args(),
+        [
+            "+force_install_dir",
+            dir.path().join("dst-dedicated-server").to_str().unwrap(),
+            "+login",
+            "anonymous",
+            "+app_update",
+            "343050",
+            "validate",
+            "+quit",
+        ]
     );
-    assert!(
-        calls[2]
-            .args()
-            .windows(2)
-            .any(|args| args == ["+app_update", "343050"])
-    );
-    assert!(calls[2].args().contains(&"validate".to_owned()));
     assert_no_shell(&calls[2]);
     assert_eq!(
         fs::read_to_string(mods_setup).unwrap(),

@@ -99,10 +99,10 @@ fn update_spec(config: &DstConfig) -> AppResult<CommandSpec> {
     let mut spec = CommandSpec::new(program)
         .with_current_dir(current_dir)
         .extend_args(prefix_args)
-        .arg("+login")
-        .arg("anonymous")
         .arg("+force_install_dir")
         .arg(install_dir(config).display().to_string())
+        .arg("+login")
+        .arg("anonymous")
         .arg("+app_update")
         .arg("343050");
     if config.beta == 1 {
